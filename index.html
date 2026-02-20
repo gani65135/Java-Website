@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Full Stack Java Assignment</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #4e73df, #1cc88a, #36b9cc, #f6c23e);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        .main-heading {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .section {
+            display: none;
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #4e73df;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+            background-color: #4e73df;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #2e59d9;
+        }
+
+        a {
+            display: block;
+            margin-top: 10px;
+            color: #4e73df;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .dashboard-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #1cc88a;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-heading">Full Stack Java Assignment</div>
+
+<div id="login" class="section">
+    <h3>Login</h3>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="loginUser()">Login</button>
+
+    <a onclick="showSection('register')">Create New Account</a>
+    <a onclick="showSection('forgot')">Forgot Password?</a>
+</div>
+
+<div id="register" class="section">
+    <h3>Register</h3>
+
+    <input type="text" placeholder="Name">
+    <input type="email" placeholder="Email ID">
+    <input type="tel" placeholder="Phone Number">
+    <input type="password" placeholder="Password">
+    <input type="password" placeholder="Confirm Password">
+
+    <button onclick="registerUser()">Register</button>
+
+    <a onclick="showSection('login')">I already have an account?</a>
+</div>
+
+<div id="forgot" class="section">
+    <h3>Forgot Password</h3>
+
+    <input type="email" placeholder="Enter Email">
+
+    <button onclick="showSection('reset')">Send Reset Link</button>
+
+    <a onclick="showSection('login')">Back to Login</a>
+</div>
+
+<div id="reset" class="section">
+    <h3>Reset Password</h3>
+
+    <input type="password" placeholder="Enter New Password">
+    <input type="password" placeholder="Confirm New Password">
+
+    <button onclick="updatePassword()">Update Password</button>
+
+    <a onclick="showSection('login')">Back to Login</a>
+</div>
+
+<div id="dashboard" class="section">
+    <div class="dashboard-text">Welcome to My Dashboard 🎉</div>
+
+    <button onclick="showSection('login')">Logout</button>
+</div>
+
+<script>
+    function showSection(sectionId) {
+        var sections = document.getElementsByClassName("section");
+        for (var i = 0; i < sections.length; i++) {
+            sections[i].style.display = "none";
+        }
+        document.getElementById(sectionId).style.display = "block";
+    }
+
+    function loginUser() {
+        var username = document.getElementById("username").value;
+        var password = document.getElementById("password").value;
+
+        if (username === "" || password === "") {
+            alert("Please enter the details");
+        } else {
+            showSection('dashboard');
+        }
+    }
+
+    function registerUser() {
+        alert("Registration Successful!");
+        showSection('login');
+    }
+
+    function updatePassword() {
+        alert("Password Updated Successfully!");
+        showSection('login');
+    }
+
+    showSection('login');
+</script>
+
+</body>
+</html>
